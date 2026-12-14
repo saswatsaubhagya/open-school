@@ -36,10 +36,20 @@ Install Docker Compose v2 and stable Rust with rustfmt and Clippy. From the proj
     cargo test --locked
     cargo run --locked
 
-Check http://127.0.0.1:8080/health. Expect 200 when the pages table and vector extension are available, otherwise 503. The API currently serves readiness only. DATABASE_URL overrides the local development connection. The schema enforces ownership relationships, not read authorisation. Add authenticated access controls before serving learner data.
+Check http://127.0.0.1:8080/health. Expect 200 when the pages table and vector extension are available, otherwise 503. The API also serves an invite-only notebook. DATABASE_URL overrides the local development connection. The schema enforces ownership relationships, not read authorisation. Add authenticated access controls before serving learner data.
 
-The database initialises the schema on first startup. The commands above repeat the migration and fixture load to check idempotence and test invalid references. MinIO runs locally on ports 9000 and 9001 for future uploads. Development credentials and unencrypted local connections are for loopback use only. Stop services with docker compose down from the repository root.
+The database initialises the schema on first startup. The commands above repeat the migration and fixture load to check idempotence and test invalid references. RustFS runs locally on ports 9000 and 9001 for future uploads. Development credentials and unencrypted local connections are for loopback use only. Stop services with docker compose down from the repository root.
 
 ## Roadmap
 
 The first increment covers the T01 pilot, T02 development setup and T03 data model with interactive previews of later study features. Next comes T04 authentication and workspace isolation, then T05 onboarding and T06 durable uploads. See the [planning checklist](docs/backlog.md) for all six phases.
+
+## Private pilot notebook
+
+After applying db/schema.sql and starting the API, run the following from api in another terminal using the same database configuration.
+
+    cargo run --locked -- issue-key learner-001
+
+Give the printed random key only to that learner over a private channel. The database stores its digest. Repeating the command for the same subject replaces the key and revokes all previous sessions. Verify identity before rotating keys. Use distinct, non-identifying subjects for different people. Sessions expire after eight hours. The guest desk remains separate.
+
+Run python3 check.py only against a disposable development instance. It creates two test users and checks access isolation, rotation and logout. This is a local pilot. Before any public launch configure HTTPS and SCHOOL_SECURE_COOKIE=1, add rate limits, complete guardian and deletion controls and review storage configuration.

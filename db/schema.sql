@@ -40,4 +40,18 @@ CREATE TABLE IF NOT EXISTS topics (
   PRIMARY KEY (owner_id, document_id, page_number, title),
   FOREIGN KEY (owner_id, document_id, page_number) REFERENCES pages ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS access_keys (
+  learner_id uuid PRIMARY KEY REFERENCES learners ON DELETE CASCADE,
+  digest bytea UNIQUE NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  digest bytea PRIMARY KEY,
+  learner_id uuid NOT NULL REFERENCES learners ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS session_owner ON sessions(learner_id);
+CREATE TABLE IF NOT EXISTS notebooks (
+  workspace_id uuid PRIMARY KEY REFERENCES workspaces ON DELETE CASCADE,
+  body text NOT NULL DEFAULT '' CHECK (length(body) <= 16000)
+);
 COMMIT;

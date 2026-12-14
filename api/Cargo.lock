@@ -452,6 +452,8 @@ name = "open-school"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "getrandom",
+ "sha2",
  "tokio",
  "tokio-postgres",
 ]
