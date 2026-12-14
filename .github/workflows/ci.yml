@@ -1,0 +1,37 @@
+name: Verify study desk
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --wait
+      - name: Check migration and fixture integrity
+        run: |
+          for script in schema fixtures fixtures check; do
+            docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d school < "db/$script.sql"
+          done
+      - working-directory: api
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo build --locked
+          ./target/debug/open-school &
+          curl --retry 8 --retry-connrefused --fail http://127.0.0.1:8080/health

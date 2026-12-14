@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7f2;
+  color: #192f30;
+  font:
+    16px/1.55 Arial,
+    sans-serif;
+}
+header,
+header strong,
+.row,
+button,
+label,
+h2,
+.search,
+small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.row {
+  justify-content: space-between;
+}
+header {
+  background: #153f38;
+  color: white;
+  padding: 18px 5%;
+  font-size: 14px;
+}
+header strong {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+header svg {
+  color: #cfea99;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 240px;
+  gap: 28px;
+  width: min(94%, 1320px);
+  margin: 42px auto;
+  align-items: start;
+}
+article,
+.notes {
+  border: 1px solid #dfe4dc;
+  border-radius: 20px;
+  background: white;
+  padding: clamp(22px, 3vw, 48px);
+  overflow-wrap: anywhere;
+}
+.notes {
+  padding: 20px;
+}
+h2 {
+  font-size: 17px;
+  margin: 0 0 16px;
+}
+h2:not(:first-child) {
+  margin-top: 32px;
+}
+svg {
+  flex: none;
+  width: 20px;
+}
+header svg {
+  width: 32px;
+}
+button,
+label {
+  border: 1px solid #d6dfd7;
+  border-radius: 12px;
+  padding: 11px 15px;
+  background: white;
+  cursor: pointer;
+  color: #164e41;
+  font: bold 14px/1.5 Arial;
+  justify-content: center;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:enabled:hover,
+label:hover,
+button[aria-pressed="true"] {
+  background: #deefdd;
+  border-color: #99cbb4;
+}
+button.primary {
+  background: #175946;
+  color: white;
+}
+button.primary:hover {
+  background: #10392e;
+}
+aside button,
+.choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+small {
+  font-size: 13px;
+  color: #536662;
+  font-weight: 400;
+}
+.upload {
+  position: relative;
+  border-style: dashed;
+  margin: 14px 0;
+  background: transparent;
+}
+.upload:focus-within {
+  outline: 2px solid teal;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.eyebrow {
+  color: #26725b;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font: bold 12px Arial;
+}
+h1 {
+  font: normal clamp(32px, 3.5vw, 52px)/1.08 Georgia;
+  letter-spacing: -1.4px;
+  margin: 12px 0 24px;
+}
+.search {
+  border-bottom: 1px solid #dfe4dc;
+  color: #637975;
+  padding: 6px 0;
+}
+.search input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+.search button {
+  padding: 2px;
+  border: none;
+}
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 160px;
+  overflow: auto;
+  margin-top: 12px;
+}
+figure {
+  margin: 26px 0 0;
+  padding: 20px;
+  background: #eff5ec;
+  border-radius: 16px;
+}
+figure div {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+  align-items: center;
+}
+figure b {
+  width: 36px;
+}
+i {
+  flex: 1;
+  height: 26px;
+  background: #d4e2d3;
+  border-radius: 5px;
+}
+.fill {
+  background: #24846d;
+}
+figure div:nth-child(2) .fill {
+  background: #388979;
+}
+figure div:last-child .fill {
+  background: #589b68;
+}
+.body {
+  font: 21px/1.7 Georgia;
+  white-space: pre-wrap;
+}
+.row {
+  border-top: 1px solid #e4e9e1;
+  padding-top: 20px;
+  font-size: 14px;
+}
+textarea {
+  height: 220px;
+  resize: vertical;
+  background: #fffbeb;
+  padding: 14px;
+  border-radius: 10px;
+}
+.notes button {
+  width: 100%;
+  margin-top: 24px;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .notes {
+    grid-column: 2;
+  }
+}
+@media (max-width: 700px) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 18px auto;
+  }
+  .grid > * {
+    width: 100%;
+  }
+  aside {
+    order: 2;
+  }
+  .notes {
+    order: 1;
+  }
+  textarea {
+    height: 110px;
+  }
+  .row {
+    gap: 5px;
+  }
+  .row button {
+    padding: 9px;
+  }
+  .body {
+    font-size: 18px;
+  }
+  header {
+    padding: 12px 5%;
+  }
+  article {
+    padding: 18px;
+  }
+  .search input {
+    font-size: 15px;
+  }
+}
