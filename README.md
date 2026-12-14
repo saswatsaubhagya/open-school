@@ -10,7 +10,7 @@ Use Node 24 on Linux or macOS. From the repository root run
     npm ci
     npm run dev -- -H 127.0.0.1
 
-Open http://127.0.0.1:3000. The frontend works independently of the API. Run npm test, npm run check and npm run build for unit tests, type checking and the production build.
+Open http://127.0.0.1:3000. The guest desk works independently of the API. For the private notebook, start the services below as well. Run npm test, npm run check and npm run build for unit tests, type checking and the production build.
 
 ### Try the pilot
 
@@ -22,7 +22,7 @@ Both lessons are original examples for this project. On desktop the library is o
 4. Finish either quick check. Reload to verify the note and revision item persist. The item becomes due at the next local midnight. Open it to retry.
 5. Choose **Open PDF** and select a text PDF up to 15 MB and 300 pages. Search for a phrase and follow the page link. Image scans need OCR, which is outside this pilot.
 
-Sample notes and review dates use local browser storage shared by anyone using that browser profile. PDF text and PDF notes remain in memory until the tab reloads or another PDF replaces them. No accounts, server-side uploads, automated question generation or AI tutoring yet. Use non-sensitive test materials only.
+Sample notes and review dates use local browser storage shared by anyone using that browser profile. PDF text and PDF notes remain in memory until the tab reloads or another PDF replaces them. The guest desk does not sync to the private notebook. Server-side uploads, automated question generation and AI tutoring are still pending. Use non-sensitive test materials only.
 
 ## Run the development services
 
@@ -42,7 +42,7 @@ The database initialises the schema on first startup. The commands above repeat 
 
 ## Roadmap
 
-The first increment covers the T01 pilot, T02 development setup and T03 data model with interactive previews of later study features. Next comes T04 authentication and workspace isolation, then T05 onboarding and T06 durable uploads. See the [planning checklist](docs/backlog.md) for all six phases.
+The first increment covers the T01 pilot, T02 development setup and T03 data model with interactive previews of later study features. Work on T04 includes an invite-only notebook with per-learner isolation. Remaining steps include guardian controls, then T05 onboarding and T06 durable uploads. See the [planning checklist](docs/backlog.md) for all six phases.
 
 ## Private pilot notebook
 
@@ -50,6 +50,6 @@ After applying db/schema.sql and starting the API, run the following from api in
 
     cargo run --locked -- issue-key learner-001
 
-Give the printed random key only to that learner over a private channel. The database stores its digest. Repeating the command for the same subject replaces the key and revokes all previous sessions. Verify identity before rotating keys. Use distinct, non-identifying subjects for different people. Sessions expire after eight hours. The guest desk remains separate.
+Open http://127.0.0.1:3000/notebook to sign in, write a note, save it and sign out. Give the printed random key only to that learner over a private channel. The database stores its digest. Repeating the command for the same subject replaces the key and revokes all previous sessions. Verify identity before rotating keys. Use distinct, non-identifying subjects for different people. Sessions expire after eight hours. The guest desk remains separate.
 
 Run python3 check.py only against a disposable development instance. It creates two test users and checks access isolation, rotation and logout. This is a local pilot. Before any public launch configure HTTPS and SCHOOL_SECURE_COOKIE=1, add rate limits, complete guardian and deletion controls and review storage configuration.

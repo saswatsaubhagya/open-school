@@ -86,7 +86,7 @@ export default function Desk() {
           <GraduationCap size={30} />
           Open School
         </strong>
-        <span>Study desk</span>
+        <a href="/notebook">Private notebook</a>
       </header>
       <div className="grid">
         <aside>

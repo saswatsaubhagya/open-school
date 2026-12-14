@@ -260,3 +260,19 @@ textarea {
     font-size: 15px;
   }
 }
+header a {
+  color: white;
+  text-align: right;
+}
+.private {
+  max-width: 650px;
+  margin: 6vh auto;
+}
+.private input {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 14px;
+  font: inherit;
+  border: 1px solid #9fafa2;
+  border-radius: 10px;
+}

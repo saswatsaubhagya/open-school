@@ -48,7 +48,7 @@ Begin **T01** and **T02** together. Use the pilot examples to shape the data mod
 
 - [x] T02.1 Create a Next.js and TypeScript frontend and a Rust Axum API.
 - [ ] T02.2 Start PostgreSQL with pgvector and S3-compatible storage in Docker Compose.
-- [ ] T02.3 Automate migrations, linting, tests and builds in CI.
+- [x] T02.3 Automate migrations, linting, tests and builds in CI.
 
 **Acceptance check** — A fresh checkout starts locally and passes a database health check.
 
@@ -66,7 +66,7 @@ Begin **T01** and **T02** together. Use the pilot examples to shape the data mod
 
 **Depends on** — T03
 
-- [ ] T04.1 Implement sign-in, sign-out, account recovery and session expiry.
+- [x] T04.1 Implement sign-in, sign-out, account recovery and session expiry.
 - [ ] T04.2 Check workspace permissions on API calls, file downloads and worker jobs.
 - [ ] T04.3 Define age-appropriate onboarding, guardian approval where needed and deletion controls.
 
